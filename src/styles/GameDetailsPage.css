@@ -1,0 +1,144 @@
+.game-details {
+  width: min(1200px, 90%);
+  margin: 50px auto;
+  flex: 1;
+}
+
+.game-details__back {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #b69aff;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.game-details__back:hover {
+  color: #ffffff;
+}
+
+.game-details__hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: start;
+}
+
+.game-details__image {
+  width: 100%;
+  max-height: 480px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.game-details__content h1 {
+  margin: 10px 0 20px;
+  font-size: clamp(28px, 4vw, 44px);
+}
+
+.game-details__subtitle {
+  color: #a78bfa;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.game-details__ratings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.game-details__ratings span {
+  padding: 9px 12px;
+  background: #191922;
+  border-radius: 7px;
+}
+
+.game-details__release {
+  color: #c5c5ce;
+  line-height: 1.6;
+}
+
+.game-details__section {
+  margin-top: 25px;
+}
+
+.game-details__section h2,
+.game-details__description h2 {
+  margin-bottom: 12px;
+  font-size: 19px;
+}
+
+.game-details__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.game-details__tags span {
+  padding: 8px 12px;
+  background: #252431;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.game-details__website {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 18px;
+  background: #8b5cf6;
+  border-radius: 8px;
+  color: #ffffff;
+  font-weight: 600;
+  transition: background 0.2s ease;
+}
+
+.game-details__website:hover {
+  background: #7543e5;
+}
+
+.game-details__description {
+  margin-top: 45px;
+  padding: 25px;
+  background: #191922;
+  border-radius: 12px;
+}
+
+.game-details__description p {
+  color: #c5c5ce;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+
+.game-details__message,
+.game-details__error {
+  margin: 40px 0;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.game-details__error {
+  color: #ff7777;
+}
+
+@media (max-width: 750px) {
+  .game-details__hero {
+    grid-template-columns: 1fr;
+  }
+
+  .game-details__image {
+    max-height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-details {
+    width: 92%;
+    margin: 30px auto;
+  }
+
+  .game-details__description {
+    padding: 18px;
+  }
+}
