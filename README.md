@@ -116,4 +116,12 @@ Su desarrollo permitió aplicar conocimientos de React, TypeScript, consumo de A
 
 ---
 
+## Despliegue
+
+La aplicación está desplegada en Vercel:
+
+https://webprojectgame-explorer-g5fb7luqc-vz-lobo.vercel.app/
+
 **Game Explorer — Explora. Descubre. Juega.**
+
+Autor : Manuel Lodis
