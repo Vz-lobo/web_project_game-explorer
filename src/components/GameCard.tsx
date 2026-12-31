@@ -12,7 +12,7 @@ function GameCard({ game }: GameCardProps) {
       <article className="game-card">
         <img
           className="game-card__image"
-          src={game.background_image || "/placeholder-game.png"}
+          src={game.background_image || "/placeholder-game.svg"}
           alt={`Portada de ${game.name}`}
           loading="lazy"
         />
@@ -27,7 +27,7 @@ function GameCard({ game }: GameCardProps) {
           <h3>{game.name}</h3>
 
           <div className="game-card__info">
-            <span>⭐ {game.rating || "Sin puntuación"}</span>
+            <span>⭐ {game.rating > 0 ? game.rating : "Sin puntuación"}</span>
 
             <span>
               {game.released

@@ -54,6 +54,7 @@ function HomePage() {
       setError("");
       setGames([]);
       setPage(1);
+      setHasMore(false);
 
       try {
         const data = await fetchGames({
@@ -89,10 +90,19 @@ function HomePage() {
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (loadingMore) {
+      return;
+    }
+
     setSubmittedSearch(search.trim());
   }
 
   async function handleLoadMore() {
+    if (loadingMore || !hasMore || loading) {
+      return;
+    }
+
     setLoadingMore(true);
     setError("");
 
@@ -146,9 +156,12 @@ function HomePage() {
             aria-label="Buscar videojuegos"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
+            disabled={loadingMore}
           />
 
-          <button type="submit">Buscar</button>
+          <button type="submit" disabled={loadingMore}>
+            Buscar
+          </button>
         </form>
       </section>
 
@@ -164,9 +177,11 @@ function HomePage() {
             aria-label="Filtrar por género"
             value={selectedGenre}
             onChange={(event) => setSelectedGenre(event.target.value)}
+            disabled={loadingMore}
           >
             <option value="">Todos los géneros</option>
 
+            {/* RAWG identifica los géneros mediante su slug */}
             {genres.map((genre) => (
               <option key={genre.id} value={genre.slug}>
                 {genre.name}
@@ -178,9 +193,11 @@ function HomePage() {
             aria-label="Filtrar por plataforma"
             value={selectedPlatform}
             onChange={(event) => setSelectedPlatform(event.target.value)}
+            disabled={loadingMore}
           >
             <option value="">Todas las plataformas</option>
 
+            {/* RAWG identifica las plataformas mediante su ID */}
             {platforms.map((platform) => (
               <option key={platform.id} value={platform.id}>
                 {platform.name}

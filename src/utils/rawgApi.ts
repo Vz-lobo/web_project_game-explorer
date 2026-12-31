@@ -8,6 +8,11 @@ import type {
 const API_URL = "https://api.rawg.io/api";
 const API_KEY = import.meta.env.VITE_RAWG_API_KEY;
 
+const filterOptionsCache = new Map<
+  string,
+  Promise<FilterOption[]>
+>();
+
 interface FetchGamesParams {
   search?: string;
   page?: number;
@@ -15,16 +20,18 @@ interface FetchGamesParams {
   platforms?: string;
 }
 
-async function fetchFilterOptions(
-  endpoint: string
-): Promise<FilterOption[]> {
+async function request<T>(
+  endpoint: string,
+  queryParams: Record<string, string>,
+  errorMessage: string
+): Promise<T> {
   if (!API_KEY) {
     throw new Error("No se encontró la API Key de RAWG.");
   }
 
   const params = new URLSearchParams({
     key: API_KEY,
-    page_size: "40",
+    ...queryParams,
   });
 
   const response = await fetch(
@@ -32,12 +39,35 @@ async function fetchFilterOptions(
   );
 
   if (!response.ok) {
-    throw new Error("No se pudieron obtener las opciones de filtrado.");
+    throw new Error(errorMessage);
   }
 
-  const data = (await response.json()) as FilterResponse;
+  return response.json() as Promise<T>;
+}
 
-  return data.results;
+async function fetchFilterOptions(
+  endpoint: string
+): Promise<FilterOption[]> {
+  const cachedOptions = filterOptionsCache.get(endpoint);
+
+  if (cachedOptions) {
+    return cachedOptions;
+  }
+
+  const requestPromise = request<FilterResponse>(
+    endpoint,
+    { page_size: "40" },
+    "No se pudieron obtener las opciones de filtrado."
+  )
+    .then((data) => data.results)
+    .catch((error: unknown) => {
+      filterOptionsCache.delete(endpoint);
+      throw error;
+    });
+
+  filterOptionsCache.set(endpoint, requestPromise);
+
+  return requestPromise;
 }
 
 export async function fetchGenres(): Promise<FilterOption[]> {
@@ -54,55 +84,36 @@ export async function fetchGames({
   genres,
   platforms,
 }: FetchGamesParams = {}): Promise<GamesResponse> {
-  if (!API_KEY) {
-    throw new Error("No se encontró la API Key de RAWG.");
-  }
-
-  const params = new URLSearchParams({
-    key: API_KEY,
+  const params: Record<string, string> = {
     page: String(page),
     page_size: "12",
-  });
+  };
 
   if (search.trim()) {
-    params.set("search", search.trim());
+    params.search = search.trim();
   }
 
   if (genres) {
-    params.set("genres", genres);
+    params.genres = genres;
   }
 
   if (platforms) {
-    params.set("platforms", platforms);
+    params.platforms = platforms;
   }
 
-  const response = await fetch(`${API_URL}/games?${params.toString()}`);
-
-  if (!response.ok) {
-    throw new Error("No se pudieron obtener los videojuegos.");
-  }
-
-  return response.json() as Promise<GamesResponse>;
+  return request<GamesResponse>(
+    "games",
+    params,
+    "No se pudieron obtener los videojuegos."
+  );
 }
 
 export async function fetchGameDetails(
   id: string
 ): Promise<GameDetails> {
-  if (!API_KEY) {
-    throw new Error("No se encontró la API Key de RAWG.");
-  }
-
-  const params = new URLSearchParams({
-    key: API_KEY,
-  });
-
-  const response = await fetch(
-    `${API_URL}/games/${id}?${params.toString()}`
+  return request<GameDetails>(
+    `games/${id}`,
+    {},
+    "No se pudo obtener la información del videojuego."
   );
-
-  if (!response.ok) {
-    throw new Error("No se pudo obtener la información del videojuego.");
-  }
-
-  return response.json() as Promise<GameDetails>;
 }

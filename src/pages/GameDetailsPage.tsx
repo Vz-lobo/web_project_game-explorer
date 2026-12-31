@@ -83,7 +83,7 @@ function GameDetailsPage() {
       <section className="game-details__hero">
         <img
           className="game-details__image"
-          src={game.background_image || "/placeholder-game.png"}
+          src={game.background_image || "/placeholder-game.svg"}
           alt={`Portada de ${game.name}`}
         />
 
@@ -95,7 +95,7 @@ function GameDetailsPage() {
           <h1>{game.name}</h1>
 
           <div className="game-details__ratings">
-            <span>⭐ {game.rating || "Sin puntuación"}</span>
+            <span>⭐ {game.rating > 0 ? game.rating : "Sin puntuación"}</span>
 
             <span>
               Metacritic: {game.metacritic ?? "Sin puntuación"}
